@@ -1,13 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CriancaController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/dashboard');
 
-Route::get('/login', [App\Http\Controllers\AuthController::class, 'create'])->name('login');
-Route::post('/login', [App\Http\Controllers\AuthController::class, 'login']);
+Route::get('/login', [App\Http\Controllers\AuthController::class, 'create'])->name('login')->middleware('guest');
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->middleware('guest');
 Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
 Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
-Route::get('/so-noel', function () { return 'Ho ho ho! Só o Noel vê isso.'; })->middleware(['auth', 'perfil:noel'])->name('so-noel');
+Route::resource('criancas', CriancaController::class)->middleware(['auth', 'perfil:noel,mamae_noel']);

@@ -9,6 +9,12 @@ class Crianca extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'nome',
+        'data_nascimento',
+        'cidade',
+    ];
+
     public function cartas()
     {
         return $this->hasMany(Carta::class);
@@ -19,4 +25,10 @@ class Crianca extends Model
         return $this->hasMany(Comportamento::class);
     }
 
+    protected function casts(): array
+    {
+        return [
+            'data_nascimento' => 'date',
+        ];
+    }
 }

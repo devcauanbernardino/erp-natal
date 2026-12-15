@@ -1,12 +1,5 @@
 @php
     $usuario = auth()->user();
-
-    $perfil = match ($usuario->role) {
-        'noel' => 'Papai Noel',
-        'mamae_noel' => 'Mamãe Noel',
-        'duende' => 'Duende',
-        default => 'Visitante',
-    };
 @endphp
 <x-layout title="Início">
     {{-- Boas-vindas --}}

@@ -72,6 +72,35 @@
         box-shadow: 0 1px 0 0 var(--color-gold-dark);
     }
 
+    /* Links do menu do header; o da página atual fica preenchido de verde */
+    .nav-link {
+        @apply rounded-full px-3 py-1.5 transition-colors hover:bg-holly/10;
+    }
+    .nav-link-ativo {
+        @apply bg-holly text-snow hover:bg-holly-dark;
+    }
+
+    /* Botão pequeno de ação em tabelas (editar, excluir...): contorno verde que enche ao passar o mouse */
+    .btn-acao {
+        @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-holly/25 bg-snow px-3 py-1 text-sm font-semibold text-holly transition;
+    }
+    .btn-acao:hover {
+        @apply border-holly bg-holly text-snow;
+    }
+    .btn-acao:focus-visible {
+        @apply outline-none ring-2 ring-holly/40 ring-offset-2 ring-offset-snow;
+    }
+    /* Variante para ações destrutivas (excluir) */
+    .btn-acao-perigo {
+        @apply border-berry/25 text-berry;
+    }
+    .btn-acao-perigo:hover {
+        @apply border-berry bg-berry text-snow;
+    }
+    .btn-acao-perigo:focus-visible {
+        @apply ring-berry/40;
+    }
+
     .input {
         @apply w-full rounded-lg border-2 border-line bg-white px-3 py-2 text-ink outline-none transition;
     }
@@ -96,7 +125,30 @@
         40%, 80% { transform: translateX(4px); }
     }
 
+    /* Aviso flutuante (toast) no canto superior direito: entra deslizando, espera e some sozinho */
+    .toast {
+        @apply fixed top-24 right-4 z-50 mb-0 w-[calc(100%-2rem)] max-w-sm sm:right-6;
+        /* Fundo sólido (o alerta normal é translúcido): mistura 10% da cor do texto com o creme */
+        background: color-mix(in srgb, currentColor 10%, var(--color-snow)) !important;
+        box-shadow: 0 6px 0 0 rgb(29 92 63 / 0.25), 0 12px 24px -8px rgb(14 59 38 / 0.35);
+        animation: toast 4.5s ease-in-out forwards;
+    }
+
+    @keyframes toast {
+        0%   { opacity: 0; transform: translateX(120%); }
+        10%  { opacity: 1; transform: translateX(0); }
+        88%  { opacity: 1; transform: translateX(0); }
+        100% { opacity: 0; transform: translateX(120%); visibility: hidden; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .input-erro { animation: none; }
+        /* Sem movimento: só aparece e some com um esmaecer */
+        .toast { animation: toast-fade 4.5s linear forwards; }
+    }
+
+    @keyframes toast-fade {
+        0%, 88% { opacity: 1; }
+        100%    { opacity: 0; visibility: hidden; }
     }
 }

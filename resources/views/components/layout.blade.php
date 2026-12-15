@@ -5,12 +5,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} · ERP do Polo Norte</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen flex-col" style="background-image: url('{{ asset('images/' . $fundo) }}')">
+    {{-- Aviso de sucesso (toast): aparece no canto superior direito e some sozinho (animação em app.css) --}}
+    @if (session('success'))
+        <x-alerta tipo="sucesso" class="toast" role="status">{{ session('success') }}</x-alerta>
+    @endif
+
     {{-- Header flutuante: cartão de vidro fosco, preso ao topo ao rolar --}}
     @if ($header)
     <header class="sticky top-0 z-20 px-4 pt-4">
@@ -29,16 +35,24 @@
                 </span>
             </a>
 
-            {{-- Menu: os links/rotas e o controle por perfil (@can, @if role) ficam por sua conta.
-                 Classe sugerida para cada link: "rounded-full px-3 py-1.5 hover:bg-holly/10"
-                 e, no link ativo, "bg-holly text-snow" --}}
+            {{-- Menu: cada link só aparece para quem pode acessar a rota.
+                 O link da página atual fica destacado (request()->routeIs). --}}
             <div class="flex items-center gap-4">
                 <nav class="flex items-center gap-1 text-sm font-semibold text-holly">
-                    {{ $nav ?? '' }}
+                    @auth
+                        <a href="{{ route('dashboard') }}"
+                           @class(['nav-link', 'nav-link-ativo' => request()->routeIs('dashboard')])>Início</a>
+                    @endauth
+
+                    @if (in_array(auth()->user()?->role, ['noel', 'mamae_noel']))
+                        <a href="{{ route('criancas.index') }}"
+                           @class(['nav-link', 'nav-link-ativo' => request()->routeIs('criancas.*')])>Crianças</a>
+                    @endif
                 </nav>
+
                 {{-- Só aparece para quem está logado --}}
                 @auth
-                <x-usuario-menu :personagem="auth()->user()->personagem" :nome="auth()->user()->name" :perfil="auth()->user()->perfil" />
+                    <x-usuario-menu :personagem="auth()->user()->personagem" :nome="auth()->user()->name" :perfil="auth()->user()->perfil" />
                     <div class="flex items-center gap-3">
                         {{-- Logout é POST (não link), por causa do CSRF --}}
                         <form method="POST" action="{{ route('logout') }}">
