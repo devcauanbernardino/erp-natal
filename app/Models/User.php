@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class User extends Authenticatable
 {
@@ -46,5 +47,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected function perfil(): Attribute {
+        return Attribute::make(
+            get: fn () => match ($this->role) {
+                'noel' => 'Papai Noel',
+                'mamae_noel' => 'Mamãe Noel',
+                'duende' => 'Duende',
+                default => 'Visitante',
+            }
+        );
+    }
+    protected function personagem(): Attribute {
+        return Attribute::make(
+            get: fn () => str_replace('_', '-', $this->role)
+        );
     }
 }

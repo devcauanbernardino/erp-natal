@@ -1,13 +1,20 @@
-<x-layout title="Início">
-    {{-- TODO (você): avatar do usuário logado no header:
-         <x-slot:usuario> <x-usuario-menu personagem="..." nome="..." perfil="..." /> </x-slot:usuario> --}}
+@php
+    $usuario = auth()->user();
 
+    $perfil = match ($usuario->role) {
+        'noel' => 'Papai Noel',
+        'mamae_noel' => 'Mamãe Noel',
+        'duende' => 'Duende',
+        default => 'Visitante',
+    };
+@endphp
+<x-layout title="Início">
     {{-- Boas-vindas --}}
     <section class="card mb-8 flex flex-col items-center gap-6 md:flex-row">
-        <x-personagem nome="noel" pose="joinha" tamanho="lg" />
+        <x-personagem :nome="$usuario->personagem" pose="acenando" tamanho="lg" />
         <div>
             <p class="font-semibold uppercase tracking-[0.2em] text-berry text-xs">Bem-vindo de volta</p>
-            <h1 class="mb-2 text-4xl">Ho ho ho!</h1> {{-- TODO (você): nome do usuário logado --}}
+            <h1 class="mb-2 text-4xl">Ho ho ho! {{ $usuario->name }}</h1>
             <p class="text-muted">Veja como anda a oficina hoje.</p>
         </div>
     </section>

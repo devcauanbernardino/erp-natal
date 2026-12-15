@@ -16,17 +16,17 @@ class DatabaseSeeder extends Seeder
     {
         // Usuários fixos, um de cada perfil (senha de todos: "password")
         User::factory()->noel()->create([
-            'name' => 'Papai Noel',
+            'name' => 'Klaus',
             'email' => 'noel@polonorte.com',
         ]);
 
         User::factory()->mamaeNoel()->create([
-            'name' => 'Mamãe Noel',
+            'name' => 'Jéssica',
             'email' => 'mamae@polonorte.com',
         ]);
 
         User::factory()->create([
-            'name' => 'Duende Teste',
+            'name' => 'Faísca',
             'email' => 'duende@polonorte.com',
         ]);
 

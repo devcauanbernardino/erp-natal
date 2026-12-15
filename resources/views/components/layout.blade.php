@@ -36,15 +36,10 @@
                 <nav class="flex items-center gap-1 text-sm font-semibold text-holly">
                     {{ $nav ?? '' }}
                 </nav>
-
-                {{-- Usuário logado (avatar + nome). Quem preenche é cada tela/você, a partir do auth()->user() --}}
-                {{ $usuario ?? '' }}
-
                 {{-- Só aparece para quem está logado --}}
                 @auth
+                <x-usuario-menu :personagem="auth()->user()->personagem" :nome="auth()->user()->name" :perfil="auth()->user()->perfil" />
                     <div class="flex items-center gap-3">
-                        <span class="hidden text-sm font-semibold text-ink sm:inline">{{ auth()->user()->name }}</span>
-
                         {{-- Logout é POST (não link), por causa do CSRF --}}
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
