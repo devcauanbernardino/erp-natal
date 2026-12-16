@@ -17,6 +17,11 @@
         <x-alerta tipo="sucesso" class="toast" role="status">{{ session('success') }}</x-alerta>
     @endif
 
+    {{-- Modal "Tem certeza?" usado pelos botões de excluir (ver resources/js/app.js) --}}
+    @auth
+        <x-modal-confirmacao />
+    @endauth
+
     {{-- Header flutuante: cartão de vidro fosco, preso ao topo ao rolar --}}
     @if ($header)
     <header class="sticky top-0 z-20 px-4 pt-4">

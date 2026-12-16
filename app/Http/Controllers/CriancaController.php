@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Crianca;
-use Illuminate\Http\Request;
+use App\Http\Requests\CriancaRequest;
 
 class CriancaController extends Controller
 {
@@ -22,24 +22,18 @@ class CriancaController extends Controller
      */
     public function create()
     {
-        return view('criancas.form');
+        return view('criancas.form', ['crianca'=> new Crianca()]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CriancaRequest $request)
     {
         // Validar os dados recebidos do formulário
-        $validatedData = $request->validate([
-            'nome' => 'required|string|max:255',
-            'data_nascimento' => 'required|date',
-            'cidade' => 'required|string|max:255',
-        ]);
-
+        $validatedData = $request->validated();
         // Criar uma nova criança com os dados validados
         Crianca::create($validatedData);
-
         // Redirecionar para a lista de crianças com uma mensagem de sucesso
         return redirect()->route('criancas.index')->with('success', 'Criança cadastrada com sucesso!');
     }
@@ -57,15 +51,20 @@ class CriancaController extends Controller
      */
     public function edit(Crianca $crianca)
     {
-        //
+        return view('criancas.form', compact('crianca'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Crianca $crianca)
+    public function update(CriancaRequest $request, Crianca $crianca)
     {
-        //
+        // Validar os dados recebidos do formulário
+        $validatedData = $request->validated();
+        // Atualizar a criança com os dados validados
+        $crianca->update($validatedData);
+        // Redirecionar para a lista de crianças com uma mensagem de sucesso
+        return redirect()->route('criancas.index')->with('success', 'Criança atualizada com sucesso!');
     }
 
     /**
@@ -73,6 +72,9 @@ class CriancaController extends Controller
      */
     public function destroy(Crianca $crianca)
     {
-        //
+        // Deletar a criança
+        $crianca->delete();
+        // Redirecionar para a lista de crianças com uma mensagem de sucesso
+        return redirect()->route('criancas.index')->with('success', 'Criança deletada com sucesso!');
     }
 }

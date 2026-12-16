@@ -101,6 +101,34 @@
         @apply ring-berry/40;
     }
 
+    /* Modal (<dialog>) de confirmação: cartão centralizado sobre um fundo verde-noite escurecido */
+    .modal {
+        @apply m-auto w-[calc(100%-2rem)] max-w-md overflow-visible bg-transparent p-0;
+    }
+    .modal::backdrop {
+        background: rgb(8 42 26 / 0.55);
+        backdrop-filter: blur(3px);
+    }
+    .modal-caixa {
+        @apply rounded-2xl border-2 border-gold bg-snow p-6 text-ink;
+        box-shadow: 0 6px 0 0 rgb(185 140 40 / 0.35), 0 24px 48px -12px rgb(8 42 26 / 0.5);
+    }
+    .modal[open] .modal-caixa {
+        animation: modal-entrar 0.22s ease-out;
+    }
+    .modal[open]::backdrop {
+        animation: modal-fundo 0.22s ease-out;
+    }
+
+    @keyframes modal-entrar {
+        from { opacity: 0; transform: translateY(12px) scale(0.96); }
+        to   { opacity: 1; transform: none; }
+    }
+    @keyframes modal-fundo {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
     .input {
         @apply w-full rounded-lg border-2 border-line bg-white px-3 py-2 text-ink outline-none transition;
     }
@@ -145,6 +173,7 @@
         .input-erro { animation: none; }
         /* Sem movimento: só aparece e some com um esmaecer */
         .toast { animation: toast-fade 4.5s linear forwards; }
+        .modal[open] .modal-caixa, .modal[open]::backdrop { animation: none; }
     }
 
     @keyframes toast-fade {

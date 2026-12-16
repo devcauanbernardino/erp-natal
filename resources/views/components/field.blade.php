@@ -1,6 +1,6 @@
 {{-- Campo de formulário com label, ícone opcional, mostrar/ocultar senha e erro.
      Uso: <x-field label="E-mail" name="email" type="email" icone="email" placeholder="voce@polonorte.com" /> --}}
-@props(['label', 'name', 'type' => 'text', 'icone' => null])
+@props(['label', 'name', 'type' => 'text', 'icone' => null, 'value' => null])
 @php
     $temErro = $errors->has($name);
     $ehSenha = $type === 'password';
@@ -25,7 +25,7 @@
         @endif
 
         <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}"
-               value="{{ $ehSenha ? '' : old($name) }}"
+               value="{{ $ehSenha ? '' : old($name, $value) }}"
                @if ($temErro) aria-invalid="true" aria-describedby="{{ $name }}-erro" @endif
                {{ $attributes->class([
                    'input',
