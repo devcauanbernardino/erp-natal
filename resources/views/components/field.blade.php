@@ -1,7 +1,9 @@
 {{-- Campo de formulário com label, ícone opcional, mostrar/ocultar senha e erro.
-     Uso: <x-field label="E-mail" name="email" type="email" icone="email" placeholder="voce@polonorte.com" /> --}}
-@props(['label', 'name', 'type' => 'text', 'icone' => null, 'value' => null])
+     Uso: <x-field label="E-mail" name="email" type="email" icone="email" placeholder="voce@polonorte.com" />
+     id (opcional): use quando dois formulários da mesma página têm um campo com o mesmo name. --}}
+@props(['label', 'name', 'id' => null, 'type' => 'text', 'icone' => null, 'value' => null])
 @php
+    $campoId = $id ?? $name;   // sem id, usa o name (como antes)
     $temErro = $errors->has($name);
     $ehSenha = $type === 'password';
 
@@ -11,11 +13,12 @@
         'pessoa' => '<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
         'cidade' => '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
         'data' => '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+        'busca' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     ];
 @endphp
 
 <div class="mb-5">
-    <label for="{{ $name }}" class="mb-1.5 block text-sm font-semibold text-ink">{{ $label }}</label>
+    <label for="{{ $campoId }}" class="mb-1.5 block text-sm font-semibold text-ink">{{ $label }}</label>
 
     <div class="relative">
         @if ($icone && isset($icones[$icone]))
@@ -24,9 +27,9 @@
                  aria-hidden="true">{!! $icones[$icone] !!}</svg>
         @endif
 
-        <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}"
+        <input id="{{ $campoId }}" name="{{ $name }}" type="{{ $type }}"
                value="{{ $ehSenha ? '' : old($name, $value) }}"
-               @if ($temErro) aria-invalid="true" aria-describedby="{{ $name }}-erro" @endif
+               @if ($temErro) aria-invalid="true" aria-describedby="{{ $campoId }}-erro" @endif
                {{ $attributes->class([
                    'input',
                    'pl-10' => $icone,
@@ -40,7 +43,7 @@
                     class="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-holly/10 hover:text-holly"
                     aria-label="Mostrar senha"
                     onclick="
-                        const campo = document.getElementById('{{ $name }}');
+                        const campo = document.getElementById('{{ $campoId }}');
                         const mostrar = campo.type === 'password';
                         campo.type = mostrar ? 'text' : 'password';
                         this.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
@@ -58,7 +61,7 @@
     </div>
 
     @error($name)
-        <p id="{{ $name }}-erro" class="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-berry">
+        <p id="{{ $campoId }}-erro" class="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-berry">
             <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true">
                 <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5a1.2 1.2 0 0 1 1.2 1.2v4.6a1.2 1.2 0 0 1-2.4 0V8.2A1.2 1.2 0 0 1 12 7zm0 10.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/>
             </svg>

@@ -4,16 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Crianca;
 use App\Http\Requests\CriancaRequest;
+use Illuminate\Http\Request;
 
 class CriancaController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Listar todas as crianças cadastradas, ordenadas por nome e me traz na variavel $criancas
-        $criancas = Crianca::orderBy('nome')->get();
+        $consulta = Crianca::query();
+
+        $termo = $request->get('busca');
+        if ($termo) {
+            $consulta->where('nome', 'like', '%' . $termo . '%')
+                     ->orWhere('cidade', 'like', '%' . $termo . '%');
+        }
+
+        //filtrada e paginada
+        $criancas = $consulta->orderBy('nome')->paginate(10)->withQueryString(); // Paginação de 10 por página
         return view('criancas.index', compact('criancas'));
     }
 

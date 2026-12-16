@@ -90,6 +90,57 @@
     .btn-acao:focus-visible {
         @apply outline-none ring-2 ring-holly/40 ring-offset-2 ring-offset-snow;
     }
+
+
+    /* Busca da lista (formulário GET acima da tabela) */
+    .busca {
+        @apply mb-5 flex flex-wrap items-end gap-2;
+    }
+    .busca-campo {
+        @apply min-w-56 flex-1;
+    }
+    .busca-campo > div {
+        @apply mb-0!;   /* o <x-field> traz mb-5; o ! vence a classe utilitária */
+    }
+    .busca .btn {
+        @apply mb-[3px] py-2.5;
+    }
+
+    /* Paginação (resources/views/vendor/pagination/tailwind.blade.php) */
+    .paginacao {
+        @apply mt-5 flex flex-col items-center justify-between gap-3 border-t border-line pt-4 sm:flex-row;
+    }
+    .paginacao-info {
+        @apply text-sm text-muted;
+    }
+    .paginacao-info strong {
+        @apply font-semibold text-ink;
+    }
+    .paginacao-lista {
+        @apply flex flex-wrap items-center gap-1.5;
+    }
+    .paginacao-item {
+        @apply inline-flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-holly/20 bg-snow px-3 text-sm font-semibold text-holly transition;
+    }
+    a.paginacao-item:hover {
+        @apply border-holly bg-holly text-snow;
+    }
+    a.paginacao-item:focus-visible {
+        @apply outline-none ring-2 ring-holly/40 ring-offset-2 ring-offset-snow;
+    }
+    .paginacao-seta {
+        @apply px-0;
+    }
+    span.paginacao-seta {
+        @apply cursor-not-allowed opacity-40;
+    }
+    .paginacao-atual {
+        @apply border-gold-dark bg-gold text-holly-dark;
+        box-shadow: 0 2px 0 0 var(--color-gold-dark);
+    }
+    .paginacao-reticencias {
+        @apply px-1 text-muted;
+    }
     /* Variante para ações destrutivas (excluir) */
     .btn-acao-perigo {
         @apply border-berry/25 text-berry;
@@ -157,7 +208,8 @@
     .toast {
         @apply fixed top-24 right-4 z-50 mb-0 w-[calc(100%-2rem)] max-w-sm sm:right-6;
         /* Fundo sólido (o alerta normal é translúcido): mistura 10% da cor do texto com o creme */
-        background: color-mix(in srgb, currentColor 10%, var(--color-snow)) !important;
+        /* No fundo noturno, a variável --toast-fundo troca essa cor (veja "Toast ... de vidro") */
+        background: var(--toast-fundo, color-mix(in srgb, currentColor 10%, var(--color-snow))) !important;
         box-shadow: 0 6px 0 0 rgb(29 92 63 / 0.25), 0 12px 24px -8px rgb(14 59 38 / 0.35);
         animation: toast 4.5s ease-in-out forwards;
     }
@@ -181,3 +233,366 @@
         100%    { opacity: 0; visibility: hidden; }
     }
 }
+
+/* ------------------------------------------------------------------
+   Fundo noturno (botão sol/lua do header)
+   O <html> recebe a classe "tema-escuro" ou "tema-claro" (script no <head> do layout + app.js).
+   Só a imagem de fundo e a cor do rodapé mudam; o resto da tela fica igual.
+   Fora de @layer de propósito, para valer mais que as classes utilitárias (ex.: text-holly).
+   ------------------------------------------------------------------ */
+html.tema-escuro body.fundo-padrao {
+    background-color: #0e1626;
+    /* Endereço vem do layout (--fundo-escuro, montado com asset()): no desenvolvimento o CSS
+       é servido pelo Vite e um caminho "/images/..." escrito aqui não seria encontrado.
+       !important porque a imagem clara vem no style="" do <body>. */
+    background-image: var(--fundo-escuro) !important;
+}
+html.tema-escuro body.fundo-padrao > footer {
+    color: var(--color-gold);
+}
+
+/* Botão: mostra a lua no fundo claro e o sol no fundo escuro */
+.btn-tema {
+    display: flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgb(240 185 58 / 0.6);
+    background-color: var(--color-snow);
+    color: var(--color-holly);
+    transition: transform 0.2s, background-color 0.2s;
+}
+.btn-tema:hover {
+    background-color: rgb(29 92 63 / 0.1);
+    transform: rotate(12deg);
+}
+.btn-tema:focus-visible {
+    outline: 2px solid rgb(29 92 63 / 0.4);
+    outline-offset: 2px;
+}
+.btn-tema .icone-sol { display: none; }
+html.tema-escuro .btn-tema .icone-sol { display: block; }
+html.tema-escuro .btn-tema .icone-lua { display: none; }
+
+/* ------------------------------------------------------------------
+   Cards de vidro no fundo noturno
+   Fundo translúcido + desfoque do que está atrás (backdrop-filter).
+   Os textos escuros de dentro do card viram tons claros para continuar legíveis.
+   ------------------------------------------------------------------ */
+html.tema-escuro body.fundo-padrao .card {
+    background-color: rgb(255 255 255 / 0.08);
+    border-color: rgb(240 185 58 / 0.45);
+    color: var(--color-snow);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.18),   /* brilho na borda de cima, efeito de vidro */
+        0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+html.tema-escuro body.fundo-padrao .card :is(h1, h2, h3) {
+    color: var(--color-gold);
+}
+html.tema-escuro body.fundo-padrao .card .text-ink   { color: var(--color-snow); }
+html.tema-escuro body.fundo-padrao .card .text-muted { color: rgb(255 253 247 / 0.7); }
+html.tema-escuro body.fundo-padrao .card .text-holly { color: #7fd3a6; }
+html.tema-escuro body.fundo-padrao .card .text-berry { color: #ff8f9b; }
+html.tema-escuro body.fundo-padrao .card .border-line { border-color: rgb(255 255 255 / 0.15); }
+/* Ícones dentro dos inputs (campo agora é de vidro, então o ícone fica claro) */
+html.tema-escuro body.fundo-padrao .card .relative > .text-muted { color: rgb(255 253 247 / 0.6); }
+
+/* Header de vidro no fundo noturno (mesmo efeito dos cards) */
+html.tema-escuro body.fundo-padrao .barra-topo {
+    background-color: rgb(14 22 38 / 0.35);
+    border-color: rgb(240 185 58 / 0.45);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+        0 10px 30px -10px rgb(0 0 0 / 0.6) !important;
+}
+html.tema-escuro body.fundo-padrao .barra-topo .text-holly { color: #7fd3a6; }
+html.tema-escuro body.fundo-padrao .barra-topo .text-berry { color: #ff8f9b; }
+html.tema-escuro body.fundo-padrao .barra-topo .text-ink   { color: var(--color-snow); }
+html.tema-escuro body.fundo-padrao .barra-topo .text-muted { color: rgb(255 253 247 / 0.7); }
+html.tema-escuro body.fundo-padrao .barra-topo .ring-offset-snow { --tw-ring-offset-color: #1a2436; }
+/* Links do menu: hover claro e página atual em verde-vidro */
+html.tema-escuro body.fundo-padrao .barra-topo .nav-link:hover { background-color: rgb(255 255 255 / 0.1); }
+html.tema-escuro body.fundo-padrao .barra-topo .nav-link-ativo { background-color: rgb(127 211 166 / 0.25); color: var(--color-snow); }
+/* Botão Sair: contorno rosado; ao passar o mouse enche de vermelho com texto claro */
+html.tema-escuro body.fundo-padrao .barra-topo button.text-berry { border-color: rgb(255 143 155 / 0.4); }
+html.tema-escuro body.fundo-padrao .barra-topo button.text-berry:hover { color: var(--color-snow); }
+/* Botão sol/lua em vidro */
+html.tema-escuro body.fundo-padrao .barra-topo .btn-tema {
+    background-color: rgb(255 255 255 / 0.1);
+    color: var(--color-gold);
+}
+html.tema-escuro body.fundo-padrao .barra-topo .btn-tema:hover { background-color: rgb(255 255 255 / 0.2); }
+
+/* Botões Editar / Excluir de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .btn-acao {
+    background-color: rgb(127 211 166 / 0.12);
+    border-color: rgb(127 211 166 / 0.4);
+    color: #7fd3a6;
+}
+html.tema-escuro body.fundo-padrao .btn-acao:hover {
+    background-color: rgb(127 211 166 / 0.3);
+    border-color: #7fd3a6;
+    color: var(--color-snow);
+}
+html.tema-escuro body.fundo-padrao .btn-acao-perigo {
+    background-color: rgb(255 143 155 / 0.12);
+    border-color: rgb(255 143 155 / 0.4);
+    color: #ff8f9b;
+}
+html.tema-escuro body.fundo-padrao .btn-acao-perigo:hover {
+    background-color: rgb(255 143 155 / 0.3);
+    border-color: #ff8f9b;
+    color: var(--color-snow);
+}
+html.tema-escuro body.fundo-padrao .btn-acao:focus-visible { --tw-ring-offset-color: #1a2436; }
+
+/* Modal de confirmação de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .modal::backdrop {
+    background: rgb(5 10 20 / 0.6);
+    backdrop-filter: blur(4px);
+}
+html.tema-escuro body.fundo-padrao .modal-caixa {
+    background-color: rgb(20 30 50 / 0.55);
+    border-color: rgb(240 185 58 / 0.55);
+    color: var(--color-snow);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.2),
+        0 24px 48px -12px rgb(0 0 0 / 0.7);
+}
+html.tema-escuro body.fundo-padrao .modal-caixa .text-holly { color: var(--color-gold); }
+html.tema-escuro body.fundo-padrao .modal-caixa .text-ink   { color: var(--color-snow); }
+html.tema-escuro body.fundo-padrao .modal-caixa .text-muted { color: rgb(255 253 247 / 0.7); }
+html.tema-escuro body.fundo-padrao .modal-caixa .text-berry { color: #ff8f9b; }
+
+/* Inputs de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .input {
+    background-color: rgb(255 255 255 / 0.07);
+    border-color: rgb(255 255 255 / 0.18);
+    color: var(--color-snow);
+    color-scheme: dark; /* o calendário que abre também fica escuro */
+}
+html.tema-escuro body.fundo-padrao .input:hover {
+    border-color: rgb(255 255 255 / 0.3);
+}
+html.tema-escuro body.fundo-padrao .input:focus {
+    background-color: rgb(255 255 255 / 0.1);
+    border-color: var(--color-gold);
+    --tw-ring-color: rgb(240 185 58 / 0.25);
+}
+html.tema-escuro body.fundo-padrao .input::placeholder {
+    color: rgb(255 253 247 / 0.45);
+}
+html.tema-escuro body.fundo-padrao .input-erro {
+    background-color: rgb(255 143 155 / 0.08);
+    border-color: #ff8f9b;
+}
+
+/* ------------------------------------------------------------------
+   Calendário próprio dos campos de data (montado em resources/js/app.js)
+   ------------------------------------------------------------------ */
+.data-botao {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    display: flex;
+    height: 2rem;
+    width: 2rem;
+    transform: translateY(-50%);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    color: var(--color-holly);
+    transition: background-color 0.2s;
+}
+.data-botao:hover,
+.data-botao[aria-expanded="true"] { background-color: rgb(29 92 63 / 0.12); }
+.data-botao:focus-visible { outline: 2px solid rgb(29 92 63 / 0.4); outline-offset: 1px; }
+
+.calendario {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 30;
+    width: 15.5rem;
+    padding: 0.6rem;
+    scroll-margin-bottom: 1rem;
+    border-radius: 1rem;
+    border: 2px solid var(--color-gold);
+    background-color: var(--color-snow);
+    color: var(--color-ink);
+    box-shadow: 0 6px 0 0 rgb(185 140 40 / 0.3), 0 20px 40px -12px rgb(8 42 26 / 0.35);
+    animation: calendario-abrir 0.16s ease-out;
+}
+.calendario[hidden] { display: none; }
+@keyframes calendario-abrir {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.calendario-topo {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+}
+.calendario-select {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background-color: transparent;
+    padding: 0.2rem 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-holly);
+    text-transform: capitalize;
+}
+.calendario-select:focus-visible { outline: 2px solid rgb(29 92 63 / 0.35); }
+.calendario-seta {
+    display: flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-holly);
+    transition: background-color 0.2s;
+}
+.calendario-seta:hover { background-color: rgb(29 92 63 / 0.12); }
+
+.calendario-semana,
+.calendario-grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.15rem;
+    text-align: center;
+}
+.calendario-semana {
+    margin-bottom: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--color-berry);
+}
+.calendario-dia {
+    height: 1.8rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.15s, color 0.15s;
+}
+.calendario-dia:hover { background-color: rgb(29 92 63 / 0.12); }
+.calendario-dia:focus-visible { outline: 2px solid var(--color-holly); outline-offset: -2px; }
+.calendario-dia.fora-do-mes { color: var(--color-muted); opacity: 0.45; }
+.calendario-dia.hoje { box-shadow: inset 0 0 0 1.5px var(--color-gold); }
+.calendario-dia.selecionado {
+    background-color: var(--color-holly);
+    color: var(--color-snow);
+    box-shadow: 0 2px 0 0 var(--color-holly-dark);
+}
+
+.calendario-rodape {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--color-line);
+}
+.calendario-link {
+    cursor: pointer;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-holly);
+    transition: background-color 0.2s;
+}
+.calendario-link:hover { background-color: rgb(29 92 63 / 0.12); }
+.calendario-limpar { color: var(--color-berry); }
+.calendario-limpar:hover { background-color: rgb(200 40 58 / 0.1); }
+
+/* Calendário de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .data-botao { color: var(--color-gold); }
+html.tema-escuro body.fundo-padrao .data-botao:hover,
+html.tema-escuro body.fundo-padrao .data-botao[aria-expanded="true"] { background-color: rgb(240 185 58 / 0.15); }
+html.tema-escuro body.fundo-padrao .calendario {
+    background-color: #16213a;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%);
+    border-color: rgb(240 185 58 / 0.55);
+    color: var(--color-snow);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.18), 0 20px 40px -12px rgb(0 0 0 / 0.7);
+}
+html.tema-escuro body.fundo-padrao .calendario-select {
+    border-color: rgb(255 255 255 / 0.18);
+    color: var(--color-gold);
+    color-scheme: dark;
+}
+html.tema-escuro body.fundo-padrao .calendario-select option { background-color: #1a2436; color: var(--color-snow); }
+html.tema-escuro body.fundo-padrao .calendario-seta { color: var(--color-gold); }
+html.tema-escuro body.fundo-padrao :is(.calendario-seta, .calendario-dia, .calendario-link):hover { background-color: rgb(255 255 255 / 0.1); }
+html.tema-escuro body.fundo-padrao .calendario-semana { color: #ff8f9b; }
+html.tema-escuro body.fundo-padrao .calendario-dia.fora-do-mes { color: var(--color-snow); opacity: 0.35; }
+html.tema-escuro body.fundo-padrao .calendario-dia.selecionado {
+    background-color: var(--color-gold);
+    color: var(--color-night-dark);
+    box-shadow: 0 2px 0 0 var(--color-gold-dark);
+}
+html.tema-escuro body.fundo-padrao .calendario-dia:focus-visible { outline-color: var(--color-gold); }
+html.tema-escuro body.fundo-padrao .calendario-rodape { border-top-color: rgb(255 255 255 / 0.15); }
+html.tema-escuro body.fundo-padrao .calendario-link { color: #7fd3a6; }
+html.tema-escuro body.fundo-padrao .calendario-limpar { color: #ff8f9b; }
+
+/* Toast (aviso de sucesso/erro) de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .toast {
+    /* !important dentro de @layer vence o de fora: por isso a cor entra pela variável */
+    --toast-fundo: rgb(20 30 50 / 0.6);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-color: rgb(110 211 154 / 0.55);
+    color: #bff0d2;
+    box-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.12),
+        0 0 0 1px rgb(110 211 154 / 0.08),
+        0 14px 32px -10px rgb(0 0 0 / 0.6);
+}
+html.tema-escuro body.fundo-padrao .toast.border-berry {
+    border-color: rgb(255 143 155 / 0.55);
+    color: #ffc4cb;
+}
+
+/* Paginação de vidro no fundo noturno */
+html.tema-escuro body.fundo-padrao .paginacao { border-color: rgb(255 255 255 / 0.12); }
+html.tema-escuro body.fundo-padrao .paginacao-info { color: rgb(240 230 210 / 0.7); }
+html.tema-escuro body.fundo-padrao .paginacao-info strong { color: #f6efe0; }
+html.tema-escuro body.fundo-padrao .paginacao-item {
+    background-color: rgb(127 211 166 / 0.1);
+    border-color: rgb(127 211 166 / 0.35);
+    color: #a8e6c4;
+}
+html.tema-escuro body.fundo-padrao a.paginacao-item:hover {
+    background-color: rgb(127 211 166 / 0.3);
+    border-color: rgb(127 211 166 / 0.7);
+    color: #f6efe0;
+}
+html.tema-escuro body.fundo-padrao .paginacao-atual {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold-dark);
+    color: #14213a;
+}
+html.tema-escuro body.fundo-padrao .paginacao-reticencias { color: rgb(240 230 210 / 0.6); }
