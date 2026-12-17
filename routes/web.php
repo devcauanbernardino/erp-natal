@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CriancaController;
+use App\Http\Controllers\CartaController;
 
 Route::redirect('/', '/dashboard');
 
@@ -10,3 +11,4 @@ Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->mi
 Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout')->middleware('auth');
 Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
 Route::resource('criancas', CriancaController::class)->middleware(['auth', 'perfil:noel,mamae_noel']);
+Route::resource('cartas', CartaController::class)->middleware(['auth', 'perfil:noel,mamae_noel']);

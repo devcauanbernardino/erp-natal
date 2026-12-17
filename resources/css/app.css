@@ -8,6 +8,7 @@
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Fraunces', Georgia, serif;
+    --font-carta: 'Gochi Hand', 'Comic Sans MS', cursive;
 
     /* Natal de verdade: floresta à noite, vermelho vivo, ouro e creme */
     --color-night: #0e3b26;
@@ -106,6 +107,15 @@
         @apply mb-[3px] py-2.5;
     }
 
+
+    /* Status da carta (resources/views/components/status-carta.blade.php) */
+    .status-carta {
+        @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap;
+    }
+    .status-carta-recebida  { @apply border-gold-dark/40 bg-gold/20 text-gold-dark; }
+    .status-carta-em_analise { @apply border-sky-600/30 bg-sky-500/10 text-sky-700; }
+    .status-carta-aprovada  { @apply border-holly/30 bg-holly/10 text-holly; }
+    .status-carta-recusada  { @apply border-berry/30 bg-berry/10 text-berry; }
     /* Paginação (resources/views/vendor/pagination/tailwind.blade.php) */
     .paginacao {
         @apply mt-5 flex flex-col items-center justify-between gap-3 border-t border-line pt-4 sm:flex-row;
@@ -596,3 +606,96 @@ html.tema-escuro body.fundo-padrao .paginacao-atual {
     color: #14213a;
 }
 html.tema-escuro body.fundo-padrao .paginacao-reticencias { color: rgb(240 230 210 / 0.6); }
+
+/* ------------------------------------------------------------------
+   Carta aberta (resources/views/components/carta-papel.blade.php)
+   O papel é uma imagem (public/images/carta-papel.jpg + carta-papel-mascara.png).
+   Todas as medidas usam "cqw" (1% da largura da carta), então o texto continua
+   sentado nas linhas da imagem em qualquer tamanho de tela.
+   Medidas tiradas da imagem (1006 px de largura): linhas a cada 53,2 px,
+   primeira linha em y=169, margem vermelha em x=139, linhas terminam em x=892.
+------------------------------------------------------------------- */
+.carta-papel {
+    container-type: inline-size;                     /* habilita o "cqw" para a .carta-folha */
+    max-width: 40rem;
+    margin-inline: auto;
+    filter: drop-shadow(0 14px 22px rgb(60 40 10 / 0.3));
+}
+.carta-folha {
+    --linha: 5.288cqw;                               /* distância entre as linhas azuis */
+    position: relative;
+    aspect-ratio: 1006 / 1352;
+    padding: 11.8cqw 11.4cqw 4cqw 15.9cqw;           /* começa na 1ª linha, depois da margem vermelha */
+    font-family: var(--font-carta);
+    font-size: 3.25cqw;
+    line-height: var(--linha);
+    color: #2a3a6e;                                  /* tinta de caneta azul */
+    background: var(--carta-papel) center / 100% 100% no-repeat;
+    -webkit-mask: var(--carta-mascara) center / 100% 100% no-repeat;
+    mask: var(--carta-mascara) center / 100% 100% no-repeat;
+    transform: rotate(-0.6deg);
+    overflow-wrap: anywhere;
+}
+.carta-folha p { margin: 0; }
+.carta-data {
+    text-align: right;
+    padding-right: 17cqw;                            /* não esbarra no carimbo */
+    font-size: 2.7cqw;
+    opacity: 0.75;
+}
+.carta-texto {
+    margin-top: var(--linha) !important;
+    white-space: pre-line;
+}
+.carta-pedido {
+    margin-top: var(--linha) !important;
+}
+.carta-pedido-brinquedo {
+    color: #b3263a;
+    font-size: 3.7cqw;
+    text-decoration: underline wavy rgb(179 38 58 / 0.5);
+    text-underline-offset: 0.7cqw;
+}
+.carta-assinatura {
+    margin-top: var(--linha) !important;
+    text-align: right;
+}
+.carta-assinatura-nome {
+    font-size: 3.9cqw;
+}
+
+/* Carimbo (fica por cima das primeiras linhas, como um carimbo de verdade) */
+.carta-carimbo {
+    position: absolute;
+    top: 12.5cqw;
+    right: 12.5cqw;
+    display: flex;
+    width: 14cqw;
+    height: 14cqw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 0.6cqw double rgb(179 38 58 / 0.7);
+    border-radius: 9999px;
+    color: rgb(179 38 58 / 0.75);
+    font-family: var(--font-sans);
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+.carta-carimbo-topo { font-size: 1.35cqw; font-weight: 600; letter-spacing: 0.08em; }
+.carta-carimbo-meio { font-size: 1.75cqw; font-weight: 800; letter-spacing: 0.04em; }
+.carta-carimbo-ano  { margin-top: 0.3cqw; font-size: 2.1cqw; font-weight: 800; }
+
+/* No fundo noturno o papel continua papel: só ganha uma sombra mais funda */
+html.tema-escuro body.fundo-padrao .carta-papel {
+    filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.6));
+}
+
+/* Status da carta no fundo noturno: cores mais vivas sobre o vidro */
+html.tema-escuro body.fundo-padrao .status-carta-recebida  { background-color: rgb(240 185 58 / 0.16); border-color: rgb(240 185 58 / 0.45); color: #f6cf72; }
+html.tema-escuro body.fundo-padrao .status-carta-em_analise { background-color: rgb(125 196 255 / 0.14); border-color: rgb(125 196 255 / 0.45); color: #a9d6ff; }
+html.tema-escuro body.fundo-padrao .status-carta-aprovada  { background-color: rgb(127 211 166 / 0.14); border-color: rgb(127 211 166 / 0.45); color: #a8e6c4; }
+html.tema-escuro body.fundo-padrao .status-carta-recusada  { background-color: rgb(255 143 155 / 0.14); border-color: rgb(255 143 155 / 0.45); color: #ffb3bc; }

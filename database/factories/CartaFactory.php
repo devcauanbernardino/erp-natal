@@ -23,6 +23,10 @@ class CartaFactory extends Factory
             ]),
             'ano' => (int) date('Y'),
             'status' => 'recebida',
+            'mensagem' => function (array $attributes) {
+                $nomeCrianca = Crianca::find($attributes['crianca_id'])->nome ?? 'Criança';
+                return "Querido Papai Noel, meu nome é $nomeCrianca e eu gostaria muito de ganhar um(a) {$attributes['brinquedo']} neste Natal!";
+            }
         ];
     }
 }

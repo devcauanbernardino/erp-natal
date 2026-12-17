@@ -9,6 +9,14 @@ class Carta extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'crianca_id',
+        'brinquedo',
+        'ano',
+        'status',
+        'mensagem',
+    ];
+
     public function crianca()
     {
         return $this->belongsTo(Crianca::class);
