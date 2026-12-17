@@ -1,7 +1,6 @@
 {{-- Banner ilustrado no topo da página. Uso: <x-hero imagem="oficina.png" titulo="Crianças">ações opcionais</x-hero> --}}
 @props(['imagem', 'titulo', 'subtitulo' => null, 'foco' => 'center'])
-<section class="relative mb-8 overflow-hidden rounded-2xl border-2 border-gold"
-         style="box-shadow: 0 6px 0 0 rgb(185 140 40 / 0.35)">
+<section class="hero relative mb-8 overflow-hidden">
     <img src="{{ asset('images/' . $imagem) }}" alt=""
          class="h-48 w-full object-cover md:h-60" style="object-position: {{ $foco }}">
 

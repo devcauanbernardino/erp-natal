@@ -12,9 +12,8 @@
             <p class="text-ink">
                 Você vai excluir <strong data-modal-nome class="text-berry"></strong> da lista.
             </p>
-            <p class="mt-1 text-sm text-muted">
-                As cartas e os pedidos ligados a esse cadastro também serão apagados. Isso não pode ser desfeito.
-            </p>
+            {{-- O formulário pode trocar este aviso com data-confirmar-aviso="..." --}}
+            <p class="mt-1 text-sm text-muted" data-modal-aviso>Isso não pode ser desfeito.</p>
         </div>
 
         {{-- method="dialog": os botões só fecham o modal e informam a escolha (returnValue) --}}

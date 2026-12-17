@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
     {{-- Fundo claro ou noturno: aplica a escolha salva (ou o modo do computador) ANTES de desenhar a página,
          para não piscar. O botão sol/lua troca depois (resources/js/app.js). --}}
     <script>
@@ -36,8 +36,7 @@
     {{-- Header flutuante: cartão de vidro fosco, preso ao topo ao rolar --}}
     @if ($header)
     <header class="sticky top-0 z-20 px-4 pt-4">
-        <div class="barra-topo mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/60 bg-snow/85 px-5 py-3 backdrop-blur-md"
-             style="box-shadow: 0 4px 0 0 rgb(185 140 40 / 0.25)">
+        <div class="barra-topo mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 bg-snow/85 px-5 py-3 backdrop-blur-md">
             <a href="/" class="group flex items-center gap-3">
                 {{-- Selo do Polo Norte: floco de neve dentro de um círculo vermelho com aro dourado --}}
                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-berry ring-2 ring-gold ring-offset-2 ring-offset-snow transition-transform group-hover:rotate-45">
@@ -46,8 +45,8 @@
                     </svg>
                 </span>
                 <span class="leading-tight">
-                    <span class="block font-display text-xl font-extrabold text-holly">Polo Norte</span>
-                    <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Oficina do Noel</span>
+                    <span class="block text-lg font-extrabold tracking-tight text-ink">Polo Norte</span>
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Oficina do Noel</span>
                 </span>
             </a>
 
@@ -103,7 +102,7 @@
         {{ $slot }}
     </main>
 
-    <footer class="pb-8 text-center text-sm font-semibold {{ $fundo === 'fundo-claro.jpg' ? 'text-holly' : 'text-snow' }}">
+    <footer class="pb-8 text-center text-sm font-semibold text-holly">
         ❄ Oficina do Papai Noel ❄
     </footer>
 </body>

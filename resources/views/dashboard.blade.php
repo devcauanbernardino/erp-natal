@@ -17,11 +17,13 @@
 
     {{-- Atalhos por área. TODO (você): href das rotas e, se quiser, contadores --}}
     <div class="mb-8 grid gap-6 md:grid-cols-3">
-        <a href="#" class="card flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-            <x-personagem nome="noel" pose="lendo-carta" tamanho="md" class="mb-3" />
-            <h2 class="text-xl">Cartas</h2>
-            <p class="text-sm text-muted">Pedidos das crianças</p>
-        </a>
+        @if (in_array($usuario->role, ['noel', 'mamae_noel']))
+            <a href="{{ route('cartas.index') }}" class="card flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+                <x-personagem nome="noel" pose="lendo-carta" tamanho="md" class="mb-3" />
+                <h2 class="text-xl">Cartas</h2>
+                <p class="text-sm text-muted">Pedidos das crianças</p>
+            </a>
+        @endif
         <a href="#" class="card flex flex-col items-center text-center transition-transform hover:-translate-y-1">
             <x-personagem nome="mamae-noel" pose="prancheta" tamanho="md" class="mb-3" />
             <h2 class="text-xl">Avaliações</h2>

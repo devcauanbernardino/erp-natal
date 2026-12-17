@@ -8,6 +8,6 @@
         default => 'h-12 w-12',
     };
 @endphp
-<span {{ $attributes->merge(['class' => "inline-block shrink-0 overflow-hidden rounded-full bg-snow ring-2 ring-gold $classes"]) }}>
+<span {{ $attributes->merge(['class' => "inline-block shrink-0 overflow-hidden rounded-full bg-snow ring-2 ring-line $classes"]) }}>
     <x-personagem :nome="$personagem" pose="avatar" class="h-full w-full object-cover object-top" />
 </span>

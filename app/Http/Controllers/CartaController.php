@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Carta;
 use Illuminate\Http\Request;
+use App\Http\Requests\CartaRequest;
+use App\Models\Crianca;
 
 class CartaController extends Controller
 {
@@ -13,7 +15,8 @@ class CartaController extends Controller
     public function index()
     {
         $cartas = Carta::with('crianca')->latest()->paginate(10)->withQueryString(); // Paginação de 10 por página
-        return view('cartas.index', compact('cartas'));
+        $criancas = Crianca::orderBy('nome')->get(); // Obter todas as crianças para o filtro
+        return view('cartas.index', compact('cartas', 'criancas'));
     }
 
     /**
@@ -27,9 +30,10 @@ class CartaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CartaRequest $cartaRequest)
     {
-        //
+        $carta = Carta::create($cartaRequest->validated());
+        return redirect()->route('cartas.show', $carta)->with('success', 'Carta criada com sucesso.');
     }
 
     /**
@@ -53,7 +57,13 @@ class CartaController extends Controller
      */
     public function update(Request $request, Carta $carta)
     {
-        //
+        $dados = $request->validate([
+            'status' => 'required|in:recebida,em_analise,aprovada,recusada',
+        ]);
+
+        $carta->update($dados);
+        
+        return redirect()->route('cartas.show', $carta)->with('success', 'Status da carta atualizado com sucesso.');
     }
 
     /**
@@ -61,6 +71,7 @@ class CartaController extends Controller
      */
     public function destroy(Carta $carta)
     {
-        //
+        $carta->delete();
+        return redirect()->route('cartas.index')->with('success', 'Carta deletada com sucesso.');
     }
 }

@@ -16,6 +16,9 @@ document.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
     modal.querySelector('[data-modal-nome]').textContent = formulario.dataset.confirmarExclusao;
+    // Aviso opcional do formulário (data-confirmar-aviso); sem ele, vale o texto padrão
+    modal.querySelector('[data-modal-aviso]').textContent =
+        formulario.dataset.confirmarAviso ?? 'Isso não pode ser desfeito.';
     modal.returnValue = '';
     modal.showModal();
 
@@ -294,14 +297,17 @@ document.addEventListener('click', (evento) => {
     evento.preventDefault();
     const form = modal.querySelector('form');
     if (form) {
-        form.querySelectorAll('input:not([type="hidden"]), input[data-campo-data]').forEach((input) => {
-            input.value = '';
+        // Campos de texto voltam ao valor padrão (data-padrao, ex.: o ano atual) ou ficam vazios;
+        // selects voltam para a primeira opção ("Escolha...").
+        form.querySelectorAll('input:not([type="hidden"]), input[data-campo-data], textarea').forEach((campo) => {
+            campo.value = campo.dataset.padrao ?? '';
         });
+        form.querySelectorAll('select').forEach((select) => { select.selectedIndex = 0; });
         form.querySelectorAll('input[data-campo-data]').forEach((input) => input.dispatchEvent(new Event('change')));
         limparErros(form);
     }
     modal.showModal();
-    modal.querySelector('input:not([type="hidden"])')?.focus();
+    modal.querySelector('input:not([type="hidden"]), select, textarea')?.focus();
 });
 
 // Tira os avisos de erro (texto vermelho e borda) de um formulário

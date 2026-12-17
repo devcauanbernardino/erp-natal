@@ -1,6 +1,6 @@
 <x-layout title="Crianças">
     <x-hero imagem="oficina.png" titulo="Crianças" subtitulo="Quem está na lista do Papai Noel" foco="center 60%">
-        <a href="{{ route('criancas.create') }}" class="btn btn-alt" data-abrir-modal="modal-nova">+ Nova criança</a>
+        <a href="{{ route('criancas.create') }}" class="btn btn-hero" data-abrir-modal="modal-nova"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nova criança</a>
     </x-hero>
 
     <div class="card overflow-x-auto">
@@ -46,7 +46,8 @@
 
                                 {{-- data-confirmar-exclusao: abre o modal "Tem certeza?" antes de enviar --}}
                                 <form action="{{ route('criancas.destroy', $crianca) }}" method="POST"
-                                      data-confirmar-exclusao="{{ $crianca->nome }}">
+                                      data-confirmar-exclusao="{{ $crianca->nome }}"
+                                      data-confirmar-aviso="As cartas e os pedidos ligados a esse cadastro também serão apagados. Isso não pode ser desfeito.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn-acao btn-acao-perigo">
