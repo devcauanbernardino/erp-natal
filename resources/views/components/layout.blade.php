@@ -62,6 +62,8 @@
                     @if (in_array(auth()->user()?->role, ['noel', 'mamae_noel']))
                         <a href="{{ route('criancas.index') }}"
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('criancas.*')])>Crianças</a>
+                           <a href="{{ route('cartas.index') }}"
+                           @class(['nav-link', 'nav-link-ativo' => request()->routeIs('cartas.*')])>Cartas</a>
                     @endif
                 </nav>
 

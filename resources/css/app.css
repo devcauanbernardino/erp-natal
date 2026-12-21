@@ -949,3 +949,61 @@ html.tema-escuro body.fundo-padrao .card:has(> table) { border-color: rgb(255 25
     color: #b3263a;                   /* o mesmo vermelho do brinquedo pedido */
     transform: rotate(-8deg);
 }
+
+/* Cartões de número do dashboard (resources/views/components/numero.blade.php).
+   Não são links: sem hover que "sobe", só leitura. */
+.titulo-secao {
+    margin-bottom: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+.card.numero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-top: 3px solid var(--numero-cor);
+}
+.numero-icone {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    color: var(--numero-cor);
+    background: color-mix(in srgb, var(--numero-cor) 12%, transparent);
+}
+.numero-icone svg { width: 1.5rem; height: 1.5rem; }
+.numero-valor {
+    font-size: 2.25rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+}
+.numero-rotulo {
+    margin-top: 0.25rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+.numero-detalhe {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+.numero-holly { --numero-cor: var(--color-holly); }
+.numero-gold  { --numero-cor: var(--color-gold-ink); }
+.numero-berry { --numero-cor: var(--color-berry); }
+
+html.tema-escuro body.fundo-padrao .titulo-secao { color: rgb(255 255 255 / 0.65); }
+html.tema-escuro body.fundo-padrao .card.numero { border-top-color: var(--numero-cor); }
+html.tema-escuro body.fundo-padrao .numero-valor,
+html.tema-escuro body.fundo-padrao .numero-rotulo { color: var(--color-snow); }
+html.tema-escuro body.fundo-padrao .numero-detalhe { color: rgb(255 255 255 / 0.6); }
+html.tema-escuro body.fundo-padrao .numero-holly { --numero-cor: #7fd3a0; }
+html.tema-escuro body.fundo-padrao .numero-gold  { --numero-cor: #f6cf72; }
+html.tema-escuro body.fundo-padrao .numero-berry { --numero-cor: #ff8a9a; }
