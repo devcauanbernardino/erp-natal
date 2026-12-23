@@ -8,6 +8,10 @@ class OrdemProducao extends Model
 {
     protected $table = 'ordens_producao';
 
+    protected $fillable = [
+        'status',
+    ];
+
     public function carta()
     {
         return $this->belongsTo(Carta::class);

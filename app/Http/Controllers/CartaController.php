@@ -62,6 +62,16 @@ class CartaController extends Controller
         ]);
 
         $carta->update($dados);
+
+        if ($carta->status === 'aprovada') {
+            // Se a carta for aprovada, criar uma ordem de produção
+            $carta->ordemProducao()->firstOrCreate();
+        } else {
+            // Se a carta não for aprovada, deletar a ordem de produção associada, se existir
+            if ($carta->ordemProducao) {
+                $carta->ordemProducao->delete();
+            }
+        }
         
         return redirect()->route('cartas.show', $carta)->with('success', 'Status da carta atualizado com sucesso.');
     }

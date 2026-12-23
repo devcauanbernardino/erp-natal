@@ -58,7 +58,11 @@
                         <a href="{{ route('dashboard') }}"
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('dashboard')])>Início</a>
                     @endauth
-
+                        
+                    @auth
+                         <a href="{{ route('ordem-producao.index') }}"
+                           @class(['nav-link', 'nav-link-ativo' => request()->routeIs('ordem-producao.*')])>Produção</a>
+                    @endauth
                     @can ('isNoelOrMamaeNoel')
                         <a href="{{ route('criancas.index') }}"
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('criancas.*')])>Crianças</a>
