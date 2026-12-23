@@ -12,11 +12,9 @@
         </div>
     </section>
 
-    {{-- Resumo da oficina: só números, a navegação fica no menu do topo.
-         TODO (você): os valores vêm de um array $numeros mandado pelo controller. --}}
     <h2 class="titulo-secao">A oficina em números</h2>
-
-    @if (in_array($usuario->role, ['noel', 'mamae_noel']))
+    
+    @can ('isNoelOrMamaeNoel')
         {{-- Papai Noel e Mamãe Noel: crianças, cartas e produção --}}
         <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <x-numero :valor="$numeros['criancas'] ?? null" rotulo="Crianças" detalhe="cadastradas" cor="holly">
@@ -50,5 +48,5 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M12 10v11M3 14h18"/><path d="M12 10c-1.5-3.5-5.5-4-5.5-1.5S10 10 12 10Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 10 12 10Z"/></svg>
             </x-numero>
         </div>
-    @endif
+    @endcan
 </x-layout>

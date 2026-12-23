@@ -59,12 +59,15 @@
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('dashboard')])>Início</a>
                     @endauth
 
-                    @if (in_array(auth()->user()?->role, ['noel', 'mamae_noel']))
+                    @can ('isNoelOrMamaeNoel')
                         <a href="{{ route('criancas.index') }}"
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('criancas.*')])>Crianças</a>
-                           <a href="{{ route('cartas.index') }}"
+                    @endcan
+
+                    @can ('isNoelOrMamaeNoel')
+                        <a href="{{ route('cartas.index') }}"
                            @class(['nav-link', 'nav-link-ativo' => request()->routeIs('cartas.*')])>Cartas</a>
-                    @endif
+                    @endcan
                 </nav>
 
                 {{-- Troca a imagem de fundo entre a versão clara e a noturna --}}
